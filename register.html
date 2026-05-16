@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Station - CaseNote</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">CaseNote</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="glass-panel">
+            <h2>Register New Station</h2>
+            <div class="form-group">
+                <input type="text" id="station_name" placeholder="Station Name (e.g. Westside PD)">
+            </div>
+            <div class="form-group">
+                <input type="text" id="username" placeholder="Station Username (e.g. westside01)">
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" placeholder="Password">
+            </div>
+            <button onclick="register()">Create Account</button>
+            <div style="margin-top: 1rem; text-align: center;">
+                <a href="login.html" style="color: var(--primary-color); text-decoration: none;">Already have an account? Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/register.js"></script>
+</body>
+</html>

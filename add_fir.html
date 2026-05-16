@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Case - CaseNote</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .form-section { margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; }
+        .form-section h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo">CaseNote</a>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="glass-panel" style="max-width: 700px;">
+            <h2>Register New Case & Criminal</h2>
+            
+            <div class="form-section">
+                <h3>Case Information</h3>
+                <div class="form-group">
+                    <input type="text" id="title" placeholder="Case Title (e.g. Armed Robbery)">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="desc" placeholder="Detailed Description of the Incident">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Criminal Profile</h3>
+                <div class="form-group">
+                    <input type="text" id="criminalName" placeholder="Criminal Name">
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <input type="number" id="criminalAge" placeholder="Age">
+                    </div>
+                    <div class="form-group" style="flex: 2;">
+                        <input type="text" id="criminalAddress" placeholder="Address">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="crimeHistory" placeholder="Past Crime History">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="jailTime" placeholder="Assigned Time Spent in Jail (e.g. '2 Years')">
+                </div>
+            </div>
+
+            <button onclick="addCaseWithCriminal()">Save Case & Profile</button>
+        </div>
+    </div>
+
+    <script src="js/fir.js"></script>
+    <script>
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CaseNote</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo">CaseNote</a>
+        <div class="nav-links">
+            <span id="stationNameDisplay" style="color: var(--primary); margin-right: 15px;"></span>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 style="margin-top: 1rem;">Station Dashboard</h2>
+        
+        <div class="dashboard-grid">
+            <a href="add_fir.html" class="action-card">
+                <div class="card-icon">📝</div>
+                <div class="card-title">New Case & Criminal</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Register a new case along with detailed criminal profile.</p>
+            </a>
+            
+            <a href="view_cases.html" class="action-card">
+                <div class="card-icon">📂</div>
+                <div class="card-title">View Pending Cases</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Manage, Edit, or Cancel ongoing cases.</p>
+            </a>
+            
+            <a href="assign_case.html" class="action-card">
+                <div class="card-icon">👮</div>
+                <div class="card-title">Assign Officer</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Allocate a case to an investigating officer.</p>
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('stationNameDisplay').innerText = localStorage.getItem('station_name') || '';
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
