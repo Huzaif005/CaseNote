@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Cases - CaseNote</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .case-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .case-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .status-badge { background: var(--primary); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        .grid-info { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        .info-block strong { color: var(--accent); display: block; margin-bottom: 0.2rem; font-size: 0.9rem; }
+        .card-actions { display: flex; gap: 1rem; margin-top: 1rem; }
+        .btn-edit { background: rgba(59, 130, 246, 0.2); border: 1px solid var(--primary); color: var(--text-main); }
+        .btn-delete { background: rgba(239, 68, 68, 0.2); border: 1px solid var(--error); color: var(--text-main); }
+        .modal-overlay {
+            display: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center; align-items: center;
+            z-index: 1000;
+        }
+        .modal {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            width: 90%; max-width: 500px;
+            backdrop-filter: blur(10px);
+        }
+        .modal h3 { margin-top: 0; margin-bottom: 1.5rem; }
+        .modal .form-group { margin-bottom: 1rem; }
+        .modal label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--accent); }
+        .modal input, .modal select, .modal textarea {
+            width: 100%; padding: 0.8rem;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px; color: var(--text-main); font-family: inherit;
+        }
+        .modal select option { background: #1a1a2e; color: white; }
+        .modal .btn-group { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo">CaseNote</a>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="glass-panel panel-large">
+            <h2>Pending Cases & Profiles</h2>
+            <div id="cases-container">
+                <!-- Cases loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal-overlay">
+        <div class="modal">
+            <h3 id="modalTitle">Edit Case</h3>
+            <input type="hidden" id="editCaseId">
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" id="editTitle">
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select id="editStatus">
+                    <option value="Open">Open</option>
+                    <option value="Investigating">Investigating</option>
+                    <option value="Closed">Closed</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="editDesc" rows="4"></textarea>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-edit" onclick="saveCaseEdit()">Save Changes</button>
+                <button class="btn btn-delete" onclick="closeEditModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/case.js"></script>
+    <script>
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
